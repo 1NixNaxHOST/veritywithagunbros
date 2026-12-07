@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#39b8eb">
+  <title>Verity Bros.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Verity Bros. platform game">
+    <canvas id="game" aria-label="Side-scrolling platform game"></canvas>
+    <button id="custom-exit" type="button" aria-label="Return to level editor" title="Back to editor">×</button>
+    <section class="warning-screen" id="warning-screen" aria-label="Content warning. Click anywhere to continue.">
+      <h1>WARNING</h1>
+      <p>Verity With a Gun Bros contains gun usage and violence. If you are sensitive to any of these things, click off. Otherwise, click anywhere to continue.</p>
+    </section>
+    <section class="title-screen" id="title-screen" aria-label="Title screen">
+      <img src="uploads/Untitled3678_20261128215708.png" alt="Verity With a Gun Bros logo">
+      <div class="title-actions">
+        <button id="start-button" type="button">START</button>
+        <button id="sound-test-button" type="button">SOUND TEST</button>
+      </div>
+      <button id="level-maker-button" type="button">LEVEL MAKER</button>
+    </section>
+    <section class="level-select" id="level-select" aria-label="Choose a level" aria-modal="true" aria-labelledby="level-select-title">
+      <h2 id="level-select-title">SELECT LEVEL</h2>
+      <div class="level-options">
+        <button type="button" data-level="1">1-1</button>
+        <button type="button" data-level="2">1-2</button>
+        <button type="button" data-level="3">1-3</button>
+        <button type="button" data-level="4">1-4</button>
+        <button type="button" data-level="5">2-1</button>
+        <button type="button" data-level="6">2-2</button>
+        <button type="button" data-level="7">2-3</button>
+        <button type="button" data-level="8">2-4</button>
+        <button type="button" data-level="9">3-1</button>
+        <button type="button" data-level="10">3-2</button>
+        <button type="button" data-level="11">3-3</button>
+        <button type="button" data-level="12">3-4</button>
+        <button type="button" data-level="13">4-1</button>
+        <button type="button" data-level="14">4-2</button>
+        <button type="button" data-level="15">4-3</button>
+        <button type="button" data-level="16">4-4</button>
+      </div>
+      <button class="level-back" id="level-back" type="button">BACK</button>
+    </section>
+    <section class="server-menu" id="server-menu" aria-label="Play multiplayer or singleplayer">
+      <header><h2>SERVER LIST</h2><button id="server-menu-back" type="button">BACK</button></header>
+      <div class="server-browser" id="server-browser"><button class="create-server" id="server-create" type="button">CREATE SERVER</button><div class="server-list" id="server-list" aria-live="polite"></div><button class="singleplayer-button" id="singleplayer-button" type="button">SINGLEPLAYER</button></div>
+      <div class="server-lobby" id="server-lobby" hidden><h3 id="server-lobby-title">SERVER</h3><div class="server-players" id="server-players"></div><button id="server-start" type="button">START GAME</button><button class="lobby-back" id="server-lobby-back" type="button">SERVER LIST</button></div>
+      <p class="server-status" id="server-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="multiplayer-lobby-controls" id="multiplayer-lobby-controls" aria-label="Multiplayer lobby controls"><button id="multiplayer-lobby-back" type="button">BACK</button><strong id="multiplayer-lobby-title">SERVER LOBBY</strong><div class="multiplayer-revive-list" id="multiplayer-revive-list" aria-label="Players needing a revive" aria-live="polite"></div><button id="multiplayer-lobby-start" type="button">START GAME</button></section>
+    <aside class="multiplayer-chat" id="multiplayer-chat" aria-label="Multiplayer chat">
+      <div class="multiplayer-chat-log" id="multiplayer-chat-log" aria-live="polite" aria-relevant="additions"></div>
+      <form id="multiplayer-chat-form"><input id="multiplayer-chat-input" type="text" maxlength="200" autocomplete="off" placeholder="Type a message…" aria-label="Chat message"><button type="submit">SEND</button></form>
+    </aside>
+    <section class="level-maker" id="level-maker" aria-label="Level maker">
+      <div class="maker-picker" id="maker-picker"><h2>EDIT LEVEL</h2><div class="saved-courses" id="saved-courses"></div><button id="maker-new" type="button">＋ NEW COURSE</button><button class="picker-back" id="picker-back" type="button">BACK</button></div>
+      <header class="maker-header"><h2>LEVEL MAKER</h2><button id="maker-back" type="button">BACK</button></header>
+      <div class="maker-themes" aria-label="Level style">
+        <button type="button" data-theme="ground">GROUND</button><button type="button" data-theme="underground">UNDERGROUND</button><button type="button" data-theme="forest">FOREST</button><button type="button" data-theme="snow">SNOW</button><button type="button" data-theme="desert">DESERT</button><button type="button" data-theme="underwater">UNDERWATER</button><button type="button" data-theme="airship">AIRSHIP</button><button type="button" data-theme="darkhouse">DARK HOUSE</button><button type="button" data-theme="castle">CASTLE</button>
+      </div>
+      <div class="maker-controls">
+        <div class="maker-size" aria-label="Level dimensions"><button type="button" data-size="width-minus" aria-label="Shorten level" title="Shorter">W−</button><button type="button" data-size="width-plus" aria-label="Extend level horizontally" title="Extend horizontally">W+</button><button type="button" data-size="height-minus" aria-label="Lower level height" title="Less height">H−</button><button type="button" data-size="height-plus" aria-label="Extend level vertically" title="Extend vertically">H+</button></div>
+        <div class="maker-tools" aria-label="Place objects">
+          <button type="button" data-tool="brick" aria-label="Brick" title="Brick / Ground block"><img src="uploads/IMG_8711.webp" alt=""></button><button type="button" data-tool="goomba" aria-label="Goomba" title="Goomba"><img src="uploads/IMG_6562.gif" alt=""></button><button type="button" data-tool="koopa" aria-label="Koopa" title="Koopa"><img src="uploads/IMG_8934.webp" alt=""></button><button type="button" data-tool="pipe" aria-label="Pipe" title="Pipe: hover to set its type"><img src="uploads/IMG_8977.webp" alt=""></button><button type="button" data-tool="question" aria-label="Question block" title="Question block"><img src="uploads/IMG_8712.webp" alt=""></button><button type="button" data-tool="coin" aria-label="Coin" title="Coin (change value in properties)"><img src="uploads/IMG_8926.webp" alt=""></button><button type="button" data-tool="spring" aria-label="Super Spring" title="Super Spring"><img src="uploads/Untitled3719_20261205145427.png" alt=""></button><button type="button" data-tool="snowman" aria-label="Snowman" title="Snowman"><img src="uploads/Untitled3718_20261205164342.png" alt=""></button><button type="button" data-tool="angrySun" aria-label="Angry Sun" title="Angry Sun"><img src="uploads/IMG_9110.webp" alt=""></button><button type="button" data-tool="spiny" aria-label="Spiny" title="Spiny"><img src="uploads/IMG_9117.gif" alt=""></button><button type="button" data-tool="blooper" aria-label="Blooper" title="Blooper"><img src="uploads/IMG_9124.webp" alt=""></button><button type="button" data-tool="banzaiBill" aria-label="Banzai Bill" title="Banzai Bill"><img src="uploads/IMG_9109.png" alt=""></button><button type="button" data-tool="phanto" aria-label="Phanto" title="Phanto"><img src="uploads/IMG_9188.webp" alt=""></button><button type="button" data-tool="bowser" aria-label="Bowser" title="Bowser"><img src="uploads/IMG_6561.png" alt=""></button><button type="button" data-tool="hole" aria-label="Ground hole" title="Ground hole">▱</button><button type="button" data-tool="erase" aria-label="Erase object" title="Erase">×</button>
+        </div>
+      </div>
+      <div class="maker-inspector" id="maker-inspector"><img id="maker-inspector-icon" alt=""><span id="maker-inspector-label">HOVER AN OBJECT</span><select id="maker-property" aria-label="Object property" disabled></select><span id="maker-goomba-look-label" hidden>LOOK</span><select id="maker-goomba-look" aria-label="Goomba look" disabled><option value="goomba">Goomba</option><option value="goombrat">Goombrat</option></select><span id="maker-big-size-label" hidden>SIZE</span><select id="maker-big-size" aria-label="Enemy size" disabled><option value="regular">Regular</option><option value="big">Jumbo</option></select><div class="maker-pipe-enemies" id="maker-pipe-enemies" aria-label="Pipe enemies"></div></div>
+      <div class="maker-canvas-wrap"><div class="maker-world" id="maker-world" role="application" aria-label="Scrollable level layout"></div></div>
+      <footer class="maker-footer"><span id="maker-status" aria-live="polite"></span><button id="maker-clear" type="button">CLEAR</button><button id="maker-save" type="button">SAVE</button><button id="maker-play" type="button">PLAY</button></footer>
+    </section>
+    <section class="cinematic-screen" id="cinematic-screen" aria-label="Intro video">
+      <video id="intro-video" src="uploads/intro-video.mp4" playsinline webkit-playsinline preload="none" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture></video>
+      <button id="skip-video" type="button">SKIP VIDEO</button>
+    </section>
+    <div class="fade-layer" id="fade-layer" aria-hidden="true"></div>
+    <section class="intro-dialogue" id="intro-dialogue" aria-live="polite">
+      <strong id="dialogue-speaker">VERITY</strong>
+      <p id="dialogue-line"></p>
+      <button id="dialogue-continue" type="button" aria-label="Continue dialogue">●</button>
+      <small>PRESS X OR ●</small>
+    </section>
+    <div class="hud" aria-live="polite">
+      <div class="coin-readout"><img src="uploads/IMG_8926.webp" alt=""><span id="coins">00</span></div>
+      <span class="weapon" id="weapon">NO GUN</span>
+      <span class="life-readout">LIVES <b id="lives">3</b></span>
+      <button class="god-mode-setting" id="god-mode-setting" type="button" aria-label="Toggle god mode" aria-pressed="false" hidden>GOD OFF</button>
+      <button class="sound" id="sound" aria-label="Play music" title="Music">♫</button>
+    </div>
+    <div class="hint" id="hint">← → MOVE <i>·</i> SPACE JUMP <i>·</i> X SHOOT <i>·</i> ↓ PIPE</div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="touch-controls" aria-label="Game controls">
+      <div class="joystick" id="joystick" role="application" aria-label="Directional joystick">
+        <span class="stick-arrow stick-left">←</span><span class="stick-arrow stick-right">→</span><span class="stick-arrow stick-down">↓</span>
+        <div class="stick-knob" id="stick-knob"></div>
+      </div>
+      <div class="action-buttons">
+        <button class="jump-button" id="jump-button" aria-label="Jump">↑</button>
+        <button class="fire-button" id="fire-button" aria-label="Shoot">●</button>
+      </div>
+    </div>
+    <audio id="music" src="uploads/verity_overworld.mp3" loop preload="auto"></audio>
+  </main>
+  <script type="module" src="game.js"></script>
+  <script type="module" src="multiplayer.js"></script>
+</body>
+</html>
